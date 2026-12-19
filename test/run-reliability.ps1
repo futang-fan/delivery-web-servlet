@@ -82,6 +82,7 @@ try {
         -RedirectStandardOutput "$deliveryRun/tomcat.stdout.log" -RedirectStandardError "$deliveryRun/tomcat.stderr.log"
     Wait-DeliveryPort 18080 $deliveryTomcatProcess
     $env:MYSQL_TEST_BIN = $deliveryMysql
+    Invoke-DeliveryChecked $deliveryNode @("$PSScriptRoot/mysql-client-test.mjs")
     Invoke-DeliveryChecked $deliveryNode @("$PSScriptRoot/dw-syntax-check.mjs")
     Invoke-DeliveryChecked $deliveryNode @("$PSScriptRoot/check-unused-css.mjs")
     foreach ($deliverySuite in @('auth-test.mjs', 'session-test.mjs', 'smoke-test.mjs', 'reliability-test.mjs')) {
